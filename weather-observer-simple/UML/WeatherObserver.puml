@@ -1,0 +1,36 @@
+@startuml
+interface Subject {
+  +registerObserver(o: Observer)
+  +removeObserver(o: Observer)
+  +notifyObservers()
+}
+interface Observer {
+  +update(temperature: float, humidity: float, pressure: float)
+}
+interface DisplayElement {
+  +display()
+}
+class WeatherData {
+  -observers: List<Observer>
+  -temperature: float
+  -humidity: float
+  -pressure: float
+  +registerObserver(...)
+  +removeObserver(...)
+  +notifyObservers()
+  +setMeasurements(t,h,p)
+}
+class CurrentConditionsDisplay
+class StatisticsDisplay
+class ForecastDisplay
+
+Subject <|.. WeatherData
+Observer <|.. CurrentConditionsDisplay
+Observer <|.. StatisticsDisplay
+Observer <|.. ForecastDisplay
+DisplayElement <|.. CurrentConditionsDisplay
+DisplayElement <|.. StatisticsDisplay
+DisplayElement <|.. ForecastDisplay
+
+WeatherData "1" -- "*" Observer : notifies >
+@enduml
